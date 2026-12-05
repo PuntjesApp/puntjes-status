@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+
+  <defs>
+    <!-- badge background gradient -->
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a032c"></stop>
+      <stop offset="100%" stop-color="#250943"></stop>
+    </linearGradient>
+
+    <!-- awning gradient -->
+    <linearGradient id="awning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7eceff"></stop>
+      <stop offset="100%" stop-color="#9663fe"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded square -->
+  <rect x="0" y="0" width="64" height="64" rx="14.72" fill="url(#bg)"></rect>
+
+  <!-- shopfront awning -->
+  <path fill="url(#awning)"
+        d="M20.16,17.47 H43.84 A1.92,1.92 0 0 1 45.63,18.72 L54.11,40.93
+           a5.54,5.54 0 0 1 -11.07,0 a5.54,5.54 0 0 1 -11.07,0
+           a5.54,5.54 0 0 1 -11.07,0 a5.54,5.54 0 0 1 -11.07,0
+           L18.37,18.72 A1.92,1.92 0 0 1 20.16,17.47 Z"></path>
+
+</svg>
