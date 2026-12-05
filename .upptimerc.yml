@@ -1,31 +1,30 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: PuntjesApp
+repo: puntjes-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Puntjes app
+    url: https://puntjes.app/up
+    icon: https://raw.githubusercontent.com/PuntjesApp/puntjes-status/master/assets/puntjes-logo.svg
+  - name: Puntjes public API
+    url: https://puntjes.app/api/v1/health
+    icon: https://raw.githubusercontent.com/PuntjesApp/puntjes-status/master/assets/puntjes-logo.svg
+
+# Checks run only during the day: the App sleeps after 5 minutes without a request,
+# so a check every 5 minutes all night keeps it awake. Decision: PuntjesApp/Puntjes#1249.
+workflowSchedule:
+  uptime: "*/5 5-21 * * *"
+
+secrets: []
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.puntjes.app
+  logoUrl: https://raw.githubusercontent.com/PuntjesApp/puntjes-status/master/assets/puntjes-logo.svg
+  favicon: https://raw.githubusercontent.com/PuntjesApp/puntjes-status/master/assets/puntjes-logo.svg
+  name: Puntjes status
+  introTitle: "**Puntjes status**"
+  introMessage: "The state of the Puntjes app and the public API. We check both every 5 minutes from 05:00 to 22:00 UTC. At night there are no checks, so a problem at night shows here after 05:00 UTC."
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+    - title: Puntjes
+      href: https://puntjes.app
