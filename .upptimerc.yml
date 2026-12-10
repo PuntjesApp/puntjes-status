@@ -9,10 +9,12 @@ sites:
     url: https://puntjes.app/api/v1/health
     icon: https://raw.githubusercontent.com/PuntjesApp/puntjes-status/master/assets/puntjes-logo.svg
 
-# Checks run only during the day: the App sleeps after 5 minutes without a request,
-# so a check every 5 minutes all night keeps it awake. Decision: PuntjesApp/Puntjes#1249.
+# A cron job on cron-job.org starts each run: every 5 minutes from 05:00 to 17:59 UTC, and every
+# 15 minutes from 18:00 to 21:59 UTC, when the shops are closed. The App sleeps after 5 minutes
+# without a request, so the evening checks let it sleep between them, and the night has none.
+# Decision: PuntjesApp/Puntjes#1249. This schedule is only the backup that GitHub seldom starts.
 workflowSchedule:
-  uptime: "*/5 5-21 * * *"
+  uptime: "*/15 5-21 * * *"
 
 secrets: []
 
@@ -22,7 +24,7 @@ status-website:
   favicon: https://raw.githubusercontent.com/PuntjesApp/puntjes-status/master/assets/puntjes-logo.svg
   name: Puntjes status
   introTitle: "**Puntjes status**"
-  introMessage: "The state of the Puntjes app and the public API. We check both every 5 minutes from 05:00 to 22:00 UTC. At night there are no checks, so a problem at night shows here after 05:00 UTC."
+  introMessage: "The state of the Puntjes app and the public API. We check both every 5 minutes from 05:00 to 18:00 UTC, and every 15 minutes from 18:00 to 22:00 UTC. In the evening the first check can be slow, because the app wakes up for it. At night there are no checks, so a problem at night shows here after 05:00 UTC."
   navbar:
     - title: Status
       href: /
